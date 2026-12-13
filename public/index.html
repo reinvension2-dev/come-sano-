@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comer Sano= Vida Sana | Nutrición Visual Inteligente</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#255a3a">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#f4f8f5',
+                            100: '#e6f0e8',
+                            200: '#cce0d0',
+                            500: '#3d8b5a',
+                            600: '#2d7047',
+                            700: '#255a3a',
+                            800: '#204831',
+                            900: '#1b3b29',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .meal-card-hover {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+        .meal-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 30px -10px rgba(37, 90, 58, 0.14);
+        }
+        .custom-checkbox:checked + span {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+        /* Print / PDF Export Optimization */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            header, #nutritionFormColumn, #heroSection, #proUpsellBanner, #weekTabsBar, #actionToolbar, .no-print {
+                display: none !important;
+            }
+            #mainGrid {
+                display: block !important;
+            }
+            #resultsColumn {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            #printHeaderBanner {
+                display: flex !important;
+            }
+            #mealsContainer {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 1rem !important;
+            }
+            .meal-card-hover {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, -apple-system, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.-top-2\.5{top:-0.625rem}.right-3{right:0.75rem}.right-4{right:1rem}.top-3{top:0.75rem}.top-4{top:1rem}.bottom-2\.5{bottom:0.625rem}.left-3{left:0.75rem}.z-40{z-index:40}.z-10{z-index:10}.z-50{z-index:50}.z-20{z-index:20}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:0.125rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-4{margin-bottom:1rem}.mr-1{margin-right:0.25rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-64{height:16rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.h-52{height:13rem}.max-h-64{max-height:16rem}.max-h-\[85vh\]{max-height:85vh}.max-h-\[90vh\]{max-height:90vh}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-full{width:100%}.w-8{width:2rem}.w-9{width:2.25rem}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-7{grid-template-columns:repeat(7, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-6{gap:1.5rem}.gap-1{gap:0.25rem}.gap-2\.5{gap:0.625rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-2xl{border-radius:1rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.border-sage-200\/70{border-color:rgb(204 224 208 / 0.7)}.border-sage-200\/80{border-color:rgb(204 224 208 / 0.8)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-amber-400\/30{border-color:rgb(251 191 36 / 0.3)}.border-emerald-200\/70{border-color:rgb(167 243 208 / 0.7)}.border-sage-200{--tw-border-opacity:1;border-color:rgb(204 224 208 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200\/60{border-color:rgb(226 232 240 / 0.6)}.border-sage-100{--tw-border-opacity:1;border-color:rgb(230 240 232 / var(--tw-border-opacity, 1))}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.border-t-emerald-400{--tw-border-opacity:1;border-top-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.bg-emerald-100\/80{background-color:rgb(209 250 229 / 0.8)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/50{background-color:rgb(236 253 245 / 0.5)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-sage-100{--tw-bg-opacity:1;background-color:rgb(230 240 232 / var(--tw-bg-opacity, 1))}.bg-sage-50{--tw-bg-opacity:1;background-color:rgb(244 248 245 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400\/20{background-color:rgb(251 191 36 / 0.2)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/40{background-color:rgb(236 253 245 / 0.4)}.bg-sage-50\/70{background-color:rgb(244 248 245 / 0.7)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/80{background-color:rgb(248 250 252 / 0.8)}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/70{background-color:rgb(15 23 42 / 0.7)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-emerald-600\/95{background-color:rgb(5 150 105 / 0.95)}.bg-sage-50\/80{background-color:rgb(244 248 245 / 0.8)}.bg-slate-900\/55{background-color:rgb(15 23 42 / 0.55)}.bg-slate-900\/85{background-color:rgb(15 23 42 / 0.85)}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-600{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-black\/35{--tw-gradient-from:rgb(0 0 0 / 0.35) var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-sage-900{--tw-gradient-to:rgb(27 59 41 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1b3b29 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-sage-600{--tw-gradient-to:#2d7047 var(--tw-gradient-to-position)}.to-sage-700{--tw-gradient-to:#255a3a var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.to-black\/15{--tw-gradient-to:rgb(0 0 0 / 0.15) var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.object-cover{object-fit:cover}.p-5{padding:1.25rem}.p-1{padding:0.25rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-4{padding-bottom:1rem}.pt-6{padding-top:1.5rem}.pb-3{padding-bottom:0.75rem}.pr-1{padding-right:0.25rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.text-center{text-align:center}.text-right{text-align:right}.font-sans{font-family:Inter, system-ui, -apple-system, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-wide{letter-spacing:0.025em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-sage-600{--tw-text-opacity:1;color:rgb(45 112 71 / var(--tw-text-opacity, 1))}.text-sage-700{--tw-text-opacity:1;color:rgb(37 90 58 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-sage-800{--tw-text-opacity:1;color:rgb(32 72 49 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-500\/20{--tw-shadow-color:rgb(16 185 129 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-600\/20{--tw-shadow-color:rgb(5 150 105 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-600\/25{--tw-shadow-color:rgb(5 150 105 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-500{transition-duration:500ms}.selection\:bg-emerald-200 *::selection{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.selection\:text-emerald-900 *::selection{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.selection\:bg-emerald-200::selection{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.selection\:text-emerald-900::selection{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.hover\:border-emerald-400:hover{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.hover\:border-emerald-500:hover{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-sage-200:hover{--tw-bg-opacity:1;background-color:rgb(204 224 208 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.hover\:from-emerald-500:hover{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-sage-600:hover{--tw-gradient-to:#2d7047 var(--tw-gradient-to-position)}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-emerald-500\/20:focus{--tw-ring-color:rgb(16 185 129 / 0.2)}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked ~ .peer-checked\:border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.peer:checked ~ .peer-checked\:bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.peer:checked ~ .peer-checked\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:mb-10{margin-bottom:2.5rem}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:hidden{display:none}.sm\:w-auto{width:auto}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-2\.5{gap:0.625rem}.sm\:gap-2{gap:0.5rem}.sm\:gap-4{gap:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-4{padding:1rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:inline-flex{display:inline-flex}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:gap-8{gap:2rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="bg-sage-50 text-slate-800 font-sans antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Dedicated Print / PDF Export Header (Visible when printing/exporting PDF) -->
+    <div id="printHeaderBanner" class="hidden items-center justify-between border-b-2 border-emerald-600 pb-4 mb-6 px-6 pt-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold text-slate-900">Comer Sano= Vida Sana</h1>
+                <p class="text-xs text-slate-500">Plan Nutricional Personalizado &amp; Proyección Visual IA • <span id="printDayLabel">Martes</span></p>
+            </div>
+        </div>
+        <div class="text-right text-xs text-slate-600">
+            <div id="printBiometricMeta" class="font-bold text-slate-900">68 kg • 168 cm • IMC 24.1</div>
+            <div>comersanovidasana.com</div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-card border-b border-sage-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo & Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-sage-700 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+                    <i class="fa-solid fa-leaf text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-none">
+                            Comer Sano<span class="text-emerald-600">=</span> Vida Sana
+                        </span>
+                    </div>
+                    <span class="text-[11px] font-medium uppercase tracking-wider text-sage-600 block mt-0.5">
+                        AI Photorealistic Nutrition &amp; 7-Day Planner
+                    </span>
+                </div>
+            </div>
+
+            <!-- Action Buttons (Source Export, Investor Dossier & SaaS Pro Hook) -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <button type="button" id="installBtn" onclick="instalarApp()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-2 rounded-xl transition">
+                    <i class="fa-solid fa-mobile-screen-button text-emerald-600"></i>
+                    <span>Instalar app</span>
+                </button>
+                <button type="button" onclick="openPitchModal()" class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-sage-700 bg-sage-100 hover:bg-sage-200 px-3 py-2 rounded-xl transition">
+                    <i class="fa-solid fa-briefcase text-emerald-600"></i>
+                    <span>Dossier Inversor / Venta</span>
+                </button>
+                <button type="button" onclick="openProModal()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 px-3.5 py-2 rounded-xl shadow-sm transition">
+                    <i class="fa-solid fa-crown text-amber-400"></i>
+                    <span>Plan Pro</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- Hero Banner -->
+        <section id="heroSection" class="mb-8 sm:mb-10 text-center max-w-3xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/80 text-emerald-800 text-xs font-semibold mb-3 border border-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Plan Semanal 7 Días + Fotografía Gastronómica IA en Tiempo Real
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                Comer Sano<span class="text-emerald-600">=</span> Vida Sana: tus metas y tus platos proyectados <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-sage-600">en alta definición IA</span>
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Introduce tu peso, estatura y objetivo físico. Calculamos tus macronutrientes exactos, generamos tu semana completa (Lunes a Domingo) con fotos reales IA y exporta tu plan en PDF.
+            </p>
+        </section>
+
+        <!-- Main Interactive Grid: Form Left, Results Right -->
+        <div id="mainGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- LEFT COLUMN: Biometric & Goal Form (4 cols on desktop) -->
+            <div id="nutritionFormColumn" class="lg:col-span-4 bg-white rounded-3xl shadow-sm border border-sage-200/80 p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-emerald-600"></i>
+                        Perfil Biométrico
+                    </h2>
+                    <span class="text-xs font-medium text-slate-400 bg-slate-100 px-2.5 py-1 rounded-lg">Paso 1 de 2</span>
+                </div>
+
+                <form id="biometricForm" class="space-y-4">
+                    <!-- Weight & Height -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="weightInput" class="block text-xs font-semibold text-slate-700 mb-1">Peso (kg)</label>
+                            <input type="number" id="weightInput" value="68" min="35" max="250" step="0.5" required="" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm font-medium transition">
+                        </div>
+                        <div>
+                            <label for="heightInput" class="block text-xs font-semibold text-slate-700 mb-1">Estatura (cm)</label>
+                            <input type="number" id="heightInput" value="168" min="120" max="230" step="1" required="" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm font-medium transition">
+                        </div>
+                    </div>
+
+                    <!-- Age & Sex -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="ageInput" class="block text-xs font-semibold text-slate-700 mb-1">Edad (años)</label>
+                            <input type="number" id="ageInput" value="31" min="14" max="105" required="" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm font-medium transition">
+                        </div>
+                        <div>
+                            <label for="sexSelect" class="block text-xs font-semibold text-slate-700 mb-1">Sexo biológico</label>
+                            <select id="sexSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm font-medium bg-white transition">
+                                <option value="female" selected="">Femenino</option>
+                                <option value="male">Masculino</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Activity Level -->
+                    <div>
+                        <label for="activitySelect" class="block text-xs font-semibold text-slate-700 mb-1">Nivel de actividad diaria</label>
+                        <select id="activitySelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm font-medium bg-white transition">
+                            <option value="1.2">Sedentario (trabajo de oficina, poco ejercicio)</option>
+                            <option value="1.375" selected="">Ligero (ejercicio suave 1–3 días/sem)</option>
+                            <option value="1.55">Moderado (entrenamiento 3–5 días/sem)</option>
+                            <option value="1.725">Activo (entrenamiento intenso 6–7 días/sem)</option>
+                        </select>
+                    </div>
+
+                    <!-- Primary Health & Fitness Goal -->
+                    <div>
+                        <label for="goalSelect" class="block text-xs font-semibold text-slate-700 mb-1">Objetivo físico y de salud</label>
+                        <select id="goalSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm font-semibold text-slate-800 bg-emerald-50/50 transition">
+                            <option value="fat_loss">Perder grasa y definición corporal</option>
+                            <option value="muscle_gain">Ganar masa muscular y fuerza</option>
+                            <option value="maintenance" selected="">Mantener peso y energía estable</option>
+                            <option value="metabolic_health">Salud metabólica y control glucémico</option>
+                        </select>
+                    </div>
+
+                    <!-- Dietary Preferences / Intolerances -->
+                    <div>
+                        <span class="block text-xs font-semibold text-slate-700 mb-1.5">Preferencias o restricciones</span>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="cursor-pointer">
+                                <input type="checkbox" value="vegetarian" class="pref-checkbox peer sr-only">
+                                <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">
+                                    <i class="fa-solid fa-seedling"></i> Vegetariano
+                                </span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" value="gluten_free" class="pref-checkbox peer sr-only">
+                                <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">
+                                    <i class="fa-solid fa-wheat-awn-circle-exclamation"></i> Sin Gluten
+                                </span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" value="lactose_free" class="pref-checkbox peer sr-only">
+                                <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">
+                                    <i class="fa-solid fa-droplet-slash"></i> Sin Lácteos
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full mt-2 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-sage-700 hover:from-emerald-500 hover:to-sage-600 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition transform active:scale-[0.99]">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Generar Semana 7 Días y Visión IA</span>
+                    </button>
+                </form>
+
+                <!-- Mini Trust / SaaS Note -->
+                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                    <span><i class="fa-solid fa-shield-check text-emerald-500 mr-1"></i>Fórmula Mifflin-St Jeor</span>
+                    <span>Porciones calibradas en gramos</span>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Macros Dashboard + Visual Meal Projection (8 cols on desktop) -->
+            <div id="resultsColumn" class="lg:col-span-8 space-y-6">
+
+                <!-- 1. Macro & Caloric Target Summary Card -->
+                <div class="bg-white rounded-3xl shadow-sm border border-sage-200/80 p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <span id="goalBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-1">Plan Equilibrado &amp; Vitalidad</span>
+                            <h2 class="text-xl font-extrabold text-slate-900">Tu Requerimiento Diario Calculado</h2>
+                        </div>
+                        <div class="flex items-center gap-3 bg-sage-50 px-3.5 py-2 rounded-2xl border border-sage-200/70">
+                            <div>
+                                <span class="text-[11px] text-slate-500 block">IMC Actual</span>
+                                <strong id="bmiValue" class="text-sm font-extrabold text-slate-900">24.1 kg/m²</strong>
+                            </div>
+                            <span id="bmiCategory" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-600 text-white">Normopeso</span>
+                        </div>
+                    </div>
+
+                    <!-- Caloric & Macronutrient Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-5">
+                        <!-- Calories -->
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-200/70">
+                            <span class="text-xs font-semibold text-emerald-800 block mb-1">Calorías Meta</span>
+                            <div class="flex items-baseline gap-1">
+                                <span id="caloriesTarget" class="text-2xl sm:text-3xl font-extrabold text-slate-900">1944</span>
+                                <span class="text-xs font-semibold text-slate-500">kcal</span>
+                            </div>
+                            <span class="text-[11px] text-emerald-700 mt-1 block">Energía total diaria</span>
+                        </div>
+
+                        <!-- Protein -->
+                        <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/60">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-semibold text-slate-600">Proteínas</span>
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <div class="flex items-baseline gap-1">
+                                <span id="proteinGrams" class="text-2xl font-extrabold text-slate-900">146</span>
+                                <span class="text-xs font-semibold text-slate-500">g</span>
+                            </div>
+                            <span id="proteinPct" class="text-[11px] text-slate-400 mt-1 block">30% de calorías</span>
+                        </div>
+
+                        <!-- Carbs -->
+                        <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/60">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-semibold text-slate-600">Carbohidratos</span>
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                            </div>
+                            <div class="flex items-baseline gap-1">
+                                <span id="carbsGrams" class="text-2xl font-extrabold text-slate-900">194</span>
+                                <span class="text-xs font-semibold text-slate-500">g</span>
+                            </div>
+                            <span id="carbsPct" class="text-[11px] text-slate-400 mt-1 block">40% de calorías</span>
+                        </div>
+
+                        <!-- Fats -->
+                        <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/60">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-semibold text-slate-600">Grasas Saludables</span>
+                                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                            </div>
+                            <div class="flex items-baseline gap-1">
+                                <span id="fatsGrams" class="text-2xl font-extrabold text-slate-900">65</span>
+                                <span class="text-xs font-semibold text-slate-500">g</span>
+                            </div>
+                            <span id="fatsPct" class="text-[11px] text-slate-400 mt-1 block">30% de calorías</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.5. 7-Day Weekly Planner Tabs (Lunes a Domingo) -->
+                <div id="weekTabsBar" class="bg-white rounded-3xl shadow-sm border border-sage-200/80 p-3 sm:p-4">
+                    <div class="flex items-center justify-between mb-2.5 px-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                            <i class="fa-regular fa-calendar-check text-emerald-600"></i>
+                            Planificador Semanal (7 Días Calibrados)
+                        </span>
+                        <span id="selectedDayBadge" class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200/70">Día activo: Martes</span>
+                    </div>
+                    <div id="dayTabsContainer" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+                    <button type="button" onclick="selectDay(0)" class="py-2 px-1 rounded-xl text-center transition border bg-sage-50/70 hover:bg-emerald-50 text-slate-700 border-slate-200/70 font-semibold">
+                        <span class="block text-xs sm:text-sm">Lun</span>
+                        <span class="hidden sm:block text-[10px] text-slate-400">Día 1</span>
+                    </button>
+                
+                    <button type="button" onclick="selectDay(1)" class="py-2 px-1 rounded-xl text-center transition border bg-emerald-600 text-white border-emerald-600 shadow-sm font-extrabold">
+                        <span class="block text-xs sm:text-sm">Mar</span>
+                        <span class="hidden sm:block text-[10px] text-emerald-100">Día 2</span>
+                    </button>
+                
+                    <button type="button" onclick="selectDay(2)" class="py-2 px-1 rounded-xl text-center transition border bg-sage-50/70 hover:bg-emerald-50 text-slate-700 border-slate-200/70 font-semibold">
+                        <span class="block text-xs sm:text-sm">Mié</span>
+                        <span class="hidden sm:block text-[10px] text-slate-400">Día 3</span>
+                    </button>
+                
+                    <button type="button" onclick="selectDay(3)" class="py-2 px-1 rounded-xl text-center transition border bg-sage-50/70 hover:bg-emerald-50 text-slate-700 border-slate-200/70 font-semibold">
+                        <span class="block text-xs sm:text-sm">Jue</span>
+                        <span class="hidden sm:block text-[10px] text-slate-400">Día 4</span>
+                    </button>
+                
+                    <button type="button" onclick="selectDay(4)" class="py-2 px-1 rounded-xl text-center transition border bg-sage-50/70 hover:bg-emerald-50 text-slate-700 border-slate-200/70 font-semibold">
+                        <span class="block text-xs sm:text-sm">Vie</span>
+                        <span class="hidden sm:block text-[10px] text-slate-400">Día 5</span>
+                    </button>
+                
+                    <button type="button" onclick="selectDay(5)" class="py-2 px-1 rounded-xl text-center transition border bg-sage-50/70 hover:bg-emerald-50 text-slate-700 border-slate-200/70 font-semibold">
+                        <span class="block text-xs sm:text-sm">Sáb</span>
+                        <span class="hidden sm:block text-[10px] text-slate-400">Día 6</span>
+                    </button>
+                
+                    <button type="button" onclick="selectDay(6)" class="py-2 px-1 rounded-xl text-center transition border bg-sage-50/70 hover:bg-emerald-50 text-slate-700 border-slate-200/70 font-semibold">
+                        <span class="block text-xs sm:text-sm">Dom</span>
+                        <span class="hidden sm:block text-[10px] text-slate-400">Día 7</span>
+                    </button>
+                </div>
+                </div>
+
+                <!-- 2. Visual Meal Projection Header & Actions -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-camera-retro text-emerald-600"></i>
+                            Proyección Fotográfica IA — <span id="currentDayHeading" class="text-emerald-700">Martes</span>
+                        </h3>
+                        <p class="text-xs text-slate-500">Haz clic en cualquier foto para ampliarla en HD para ver la receta.</p>
+                    </div>
+                    <div id="actionToolbar" class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="regenerateMenu()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 text-xs font-semibold text-slate-700 flex items-center gap-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-arrows-rotate text-emerald-600"></i>
+                            <span>Variar semana</span>
+                        </button>
+                        <button type="button" onclick="openShoppingModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm shadow-emerald-600/20 transition">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                            <span>Lista Compra</span>
+                        </button>
+                        <button type="button" onclick="openPdfExportModal()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-file-pdf text-rose-400"></i>
+                            <span>Exportar PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Meal Cards Grid (4 meals: Desayuno, Almuerzo, Snack, Cena) -->
+                <div id="mealsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+                <!-- 4. SaaS Upsell Banner (Semana Completa & IA Foto Real) -->
+                <div id="proUpsellBanner" class="rounded-3xl bg-gradient-to-r from-slate-900 via-sage-900 to-slate-900 p-6 text-white shadow-xl relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="max-w-lg">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-2 border border-amber-400/30">
+                                Comer Sano= Vida Sana PRO
+                            </span>
+                            <h4 class="text-lg sm:text-xl font-extrabold mb-1">¿Quieres seguimiento mensual + Marca Blanca para clientes?</h4>
+                            <p class="text-xs sm:text-sm text-slate-300">
+                                Desbloquea historial biométrico, exportación PDF ilimitada sin marcas de agua y ajustes quincenales automáticos.
+                            </p>
+                        </div>
+                        <button type="button" onclick="openProModal()" class="shrink-0 px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                            <span>Activar Plan Pro</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- RECIPE & HD PHOTO MODAL -->
+    <div id="recipeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 animate-fade-in">
+            <div class="relative h-64 bg-slate-900 flex items-center justify-center" id="modalVisualHeader">
+                    <div id="recipeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 animate-fade-in">
+            <div class="relative h-64 bg-slate-900 flex items-center justify-center" id="modalVisualHeader">
+                <img id="modalDishImage" src="" alt="" class="w-full h-full object-cover">
+                <button type="button" onclick="closeRecipeModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-slate-700 flex items-center justify-center shadow-md transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span id="modalMealTag" class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Comida</span>
+                    <span id="modalMealKcal" class="text-xs font-extrabold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">0 kcal</span>
+                </div>
+                <h3 id="modalMealTitle" class="text-xl font-extrabold text-slate-900 mb-3">Título del plato</h3>
+                <p id="modalMealDesc" class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed"></p>
+
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Preparación rápida</h4>
+                <ol id="modalMealSteps" class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-700 mb-5"></ol>
+
+                <button type="button" onclick="closeRecipeModal()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition">
+                    Cerrar vista
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SMART SHOPPING LIST MODAL (Daily or Full 7-Day Consolidated) -->
+    <div id="shoppingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">Lista de la Compra Inteligente</h3>
+                        <p id="shoppingScopeSubtitle" class="text-[11px] text-slate-500">Cantidades consolidadas</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeShoppingModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Toggle Daily vs 7-Day Shopping List -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl mb-3 text-xs font-bold">
+                <button type="button" id="shopTabDay" onclick="setShoppingScope('day')" class="py-1.5 rounded-lg bg-white text-emerald-700 shadow-sm transition">
+                    Solo <span id="shopTabDayName">Lunes</span>
+                </button>
+                <button type="button" id="shopTabWeek" onclick="setShoppingScope('week')" class="py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                    Semana Completa (7d)
+                </button>
+            </div>
+
+            <div id="shoppingListItems" class="space-y-2 max-h-64 overflow-y-auto pr-1 mb-5">
+                <!-- Dynamic checkboxes -->
+            </div>
+
+            <div class="flex gap-2">
+                <button type="button" onclick="copyShoppingList()" id="copyBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copiar para WhatsApp</span>
+                </button>
+                <button type="button" onclick="closeShoppingModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                    Listo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLEAN PDF / PRINT EXPORT PREVIEW MODAL -->
+    <div id="pdfExportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Exportar Plan PDF — Comer Sano= Vida Sana</h3>
+                        <p class="text-xs text-slate-500">Documento limpio listo para guardar en PDF, imprimir o enviar al cliente</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePdfExportModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Document Preview -->
+            <div id="pdfPreviewContent" class="my-4 p-5 rounded-2xl bg-sage-50/70 border border-sage-200 overflow-y-auto space-y-5 text-xs sm:text-sm">
+                <!-- Populated dynamically -->
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                <span class="text-xs text-slate-500"><i class="fa-solid fa-circle-info text-emerald-600 mr-1"></i>Selecciona "Guardar como PDF" en el diálogo de impresión.</span>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <button type="button" onclick="closePdfExportModal()" class="flex-1 sm:flex-none py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                        Cerrar
+                    </button>
+                    <button type="button" onclick="triggerBrowserPrint()" class="flex-1 sm:flex-none py-2.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Guardar PDF / Imprimir</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAAS PRO SUBSCRIPTION MODAL (Monetization Flow Demo + Stripe Links Hook) -->
+    <div id="proModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
+            <button type="button" onclick="closeProModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">
+                    <i class="fa-solid fa-crown text-amber-500"></i> Comer Sano= Vida Sana PRO
+                </span>
+                <h3 class="text-2xl font-extrabold text-slate-900">Transforma tu cuerpo con IA Visual</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Planes semanales ilimitados, proyección fotorrealista de cada receta y ajustes automáticos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                <div onclick="selectProTier('Mensual - 9,99€', 'monthly')" id="tier-monthly" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 cursor-pointer transition">
+                    <span class="text-xs font-bold text-slate-500">Mensual Flexible</span>
+                    <div class="text-2xl font-extrabold text-slate-900 mt-1">9,99 €<span class="text-xs font-normal text-slate-400">/mes</span></div>
+                    <p class="text-[11px] text-slate-500 mt-1">Cancela cuando quieras</p>
+                </div>
+                <div onclick="selectProTier('Trimestral - 24,99€', 'challenge')" id="tier-quarterly" class="p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50/40 cursor-pointer relative transition">
+                    <span class="absolute -top-2.5 right-3 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">MÁS POPULAR</span>
+                    <span class="text-xs font-bold text-emerald-800">Reto 90 Días</span>
+                    <div class="text-2xl font-extrabold text-slate-900 mt-1">24,99 €<span class="text-xs font-normal text-slate-400">/3m</span></div>
+                    <p class="text-[11px] text-emerald-700 mt-1">Ahorra un 17% + PDFs ilimitados</p>
+                </div>
+            </div>
+
+            <button type="button" onclick="simulateCheckout()" id="checkoutBtn" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-lock"></i>
+                <span>Continuar con Plan Seleccionado</span>
+            </button>
+
+            <p id="checkoutFeedback" class="hidden mt-3 text-center text-xs font-semibold text-emerald-700 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200"></p>
+        </div>
+    </div>
+
+    <!-- INVESTOR / APP MARKETPLACE PITCH MODAL -->
+    <div id="pitchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-slate-100 relative max-h-[85vh] overflow-y-auto">
+            <button type="button" onclick="closePitchModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold uppercase tracking-wider">Dossier de Venta SaaS</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-2">Ficha Comercial: "Comer Sano= Vida Sana"</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Estructura diseñada para listar y vender esta Web App en Flippa, Acquire o CodeCanyon (Dominio sugerido: <strong class="text-slate-800">comersanovidasana.com</strong>).</p>
+
+            <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+                <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-200">
+                    <strong class="text-slate-900 block mb-1">1. Propuesta Única de Venta (USP)</strong>
+                    Combina cálculo clínico real (Mifflin-St Jeor) con proyección visual fotorrealista IA de platos, planificación semanal de 7 días y exportación PDF lista para usar.
+                </div>
+                <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-200">
+                    <strong class="text-slate-900 block mb-1">2. Monetización Lista (B2C &amp; B2B)</strong>
+                    • Suscripción B2C (9,99€/mes) o Reto 90 días (24,99€).<br>
+                    • Licencia Marca Blanca para nutricionistas, gimnasios y entrenadores personales (49€/mes o pago único de 300€).
+                </div>
+                <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-200">
+                    <strong class="text-slate-900 block mb-1">3. Escalabilidad Técnica</strong>
+                    Arquitectura ligera PWA/SPA con caché inteligente de imágenes IA y despliegue inmediato en Netlify / GitHub Pages + Stripe.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. PHOTOREALISTIC EDITORIAL FOOD GALLERIES & MEAL DATABASE (NO CARTOONS)
+        // =========================================================================
+        const DAYS_OF_WEEK = [
+            { short: 'Lun', full: 'Lunes' },
+            { short: 'Mar', full: 'Martes' },
+            { short: 'Mié', full: 'Miércoles' },
+            { short: 'Jue', full: 'Jueves' },
+            { short: 'Vie', full: 'Viernes' },
+            { short: 'Sáb', full: 'Sábado' },
+            { short: 'Dom', full: 'Domingo' }
+        ];
+
+        const MEAL_DATABASE = {
+            breakfast: [
+                {
+                    id: 'bf_1',
+                    slotKey: 'breakfast',
+                    name: 'Bowl de Avena Cremosa, Frutos Rojos y Chía',
+                    baseKcal: 480,
+                    macrosRatio: { p: 0.25, c: 0.52, f: 0.23 },
+                    prepTime: '8 min',
+                    excludeTags: [],
+                    defaultPhoto: '/api/foto/bf_1',
+                    description: 'Desayuno de liberación energética sostenida, rico en fibra soluble, antioxidantes y omega-3 vegetal.',
+                    ingredients: [
+                        { name: 'Copos de avena integrales', baseGrams: 65, unit: 'g' },
+                        { name: 'Bebida vegetal o leche', baseGrams: 180, unit: 'ml' },
+                        { name: 'Frutos rojos mixtos', baseGrams: 80, unit: 'g' },
+                        { name: 'Semillas de chía', baseGrams: 12, unit: 'g' }
+                    ],
+                    steps: [
+                        'Calienta la bebida elegida a fuego medio y añade los copos de avena removiendo 3–4 minutos hasta obtener cremosidad.',
+                        'Sirve en un bol cerámico y corona con los frutos rojos frescos y las semillas de chía.'
+                    ]
+                },
+                {
+                    id: 'bf_2',
+                    slotKey: 'breakfast',
+                    name: 'Tostada Integral con Aguacate, Huevo Poché y Semillas',
+                    baseKcal: 510,
+                    macrosRatio: { p: 0.28, c: 0.36, f: 0.36 },
+                    prepTime: '10 min',
+                    excludeTags: ['vegetarian', 'gluten_free'],
+                    defaultPhoto: '/api/foto/bf_2',
+                    description: 'Combinación saciante de grasas monoinsaturadas, proteína completa y carbohidratos complejos.',
+                    ingredients: [
+                        { name: 'Pan integral de masa madre', baseGrams: 75, unit: 'g' },
+                        { name: 'Aguacate maduro', baseGrams: 70, unit: 'g' },
+                        { name: 'Huevo entero', baseGrams: 110, unit: 'g (2 ud)' },
+                        { name: 'Mix de sésamo y pipas', baseGrams: 10, unit: 'g' }
+                    ],
+                    steps: [
+                        'Tuesta las rebanadas de pan integral hasta que estén doradas y crujientes.',
+                        'Machaca el aguacate con unas gotas de limón, extiéndelo sobre el pan y coloca los huevos cocidos al gusto.'
+                    ]
+                },
+                {
+                    id: 'bf_3',
+                    slotKey: 'breakfast',
+                    name: 'Yogur Griego Proteico con Mango, Nueces y Canela',
+                    baseKcal: 450,
+                    macrosRatio: { p: 0.32, c: 0.42, f: 0.26 },
+                    prepTime: '5 min',
+                    excludeTags: ['lactose_free'],
+                    defaultPhoto: '/api/foto/bf_3',
+                    description: 'Alto aporte proteico matinal con probióticos naturales y dulzor tropical sin azúcares añadidos.',
+                    ingredients: [
+                        { name: 'Yogur griego natural', baseGrams: 200, unit: 'g' },
+                        { name: 'Mango fresco en cubos', baseGrams: 90, unit: 'g' },
+                        { name: 'Nueces peladas', baseGrams: 18, unit: 'g' },
+                        { name: 'Canela molida', baseGrams: 3, unit: 'g' }
+                    ],
+                    steps: [
+                        'Sirve el yogur en un bol frío y mezcla suavemente con una pizca de canela.',
+                        'Añade el mango troceado y las nueces por encima justo antes de consumir.'
+                    ]
+                }
+            ],
+            lunch: [
+                {
+                    id: 'lu_1',
+                    slotKey: 'lunch',
+                    name: 'Salmón a la Plancha con Quinoa Tricolor y Aguacate',
+                    baseKcal: 740,
+                    macrosRatio: { p: 0.34, c: 0.38, f: 0.28 },
+                    prepTime: '22 min',
+                    excludeTags: ['vegetarian'],
+                    defaultPhoto: '/api/foto/lu_1',
+                    description: 'Plato estrella antiinflamatorio con ácidos grasos EPA/DHA, aminoácidos esenciales y fibra.',
+                    ingredients: [
+                        { name: 'Lomo de salmón fresco', baseGrams: 170, unit: 'g' },
+                        { name: 'Quinoa cocida', baseGrams: 150, unit: 'g' },
+                        { name: 'Brócoli y aguacate fresco', baseGrams: 120, unit: 'g' },
+                        { name: 'Aceite de oliva virgen extra', baseGrams: 12, unit: 'g' }
+                    ],
+                    steps: [
+                        'Marca o hornea el salmón salpimentado con un chorrito de aceite de oliva durante 12–15 minutos.',
+                        'Acompaña con la quinoa caliente, brócoli salteado y láminas de aguacate.'
+                    ]
+                },
+                {
+                    id: 'lu_2',
+                    slotKey: 'lunch',
+                    name: 'Pechuga de Pollo Grillada con Arroz Integral, Brócoli y Aguacate',
+                    baseKcal: 760,
+                    macrosRatio: { p: 0.36, c: 0.40, f: 0.24 },
+                    prepTime: '18 min',
+                    excludeTags: ['vegetarian'],
+                    defaultPhoto: '/api/foto/lu_2',
+                    description: 'Alta densidad nutricional y saciedad prolongada ideal para recuperación muscular y rendimiento.',
+                    ingredients: [
+                        { name: 'Pechuga de pollo a la plancha', baseGrams: 165, unit: 'g' },
+                        { name: 'Arroz integral o garbanzos', baseGrams: 130, unit: 'g' },
+                        { name: 'Brócoli y aguacate laminado', baseGrams: 130, unit: 'g' },
+                        { name: 'Aceite de oliva virgen extra', baseGrams: 12, unit: 'g' }
+                    ],
+                    steps: [
+                        'Marca el pollo a la plancha con especias mediterráneas hasta dorar y córtalo en medallones.',
+                        'Sirve en plato cerámico junto al arroz integral, brócoli tierno y aguacate fresco.'
+                    ]
+                },
+                {
+                    id: 'lu_3',
+                    slotKey: 'lunch',
+                    name: 'Bowl Mediterráneo de Lentejas, Espinacas y Arroz Basmati',
+                    baseKcal: 710,
+                    macrosRatio: { p: 0.27, c: 0.49, f: 0.24 },
+                    prepTime: '20 min',
+                    excludeTags: [],
+                    defaultPhoto: '/api/foto/lu_3',
+                    description: 'Receta 100% vegetal rica en hierro no hemo, folatos y especias digestivas.',
+                    ingredients: [
+                        { name: 'Lentejas rojas cocidas', baseGrams: 170, unit: 'g' },
+                        { name: 'Arroz basmati cocido', baseGrams: 150, unit: 'g' },
+                        { name: 'Espinacas frescas', baseGrams: 80, unit: 'g' },
+                        { name: 'Leche de coco light', baseGrams: 70, unit: 'ml' }
+                    ],
+                    steps: [
+                        'Cocina las lentejas con leche de coco, cúrcuma y comino durante 8 minutos.',
+                        'Incorpora las espinacas hasta que reduzcan y sirve junto al arroz basmati.'
+                    ]
+                }
+            ],
+            snack: [
+                {
+                    id: 'sn_1',
+                    slotKey: 'snack',
+                    name: 'Gajos de Manzana con Crema de Almendras',
+                    baseKcal: 240,
+                    macrosRatio: { p: 0.18, c: 0.42, f: 0.40 },
+                    prepTime: '3 min',
+                    excludeTags: [],
+                    defaultPhoto: '/api/foto/sn_1',
+                    description: 'Merienda equilibrada que estabiliza la glucosa entre comidas y frena el apetito vespertino.',
+                    ingredients: [
+                        { name: 'Manzana fresca en gajos', baseGrams: 150, unit: 'g' },
+                        { name: 'Crema de almendras 100%', baseGrams: 20, unit: 'g' }
+                    ],
+                    steps: [
+                        'Lava y corta la manzana en gajos finos.',
+                        'Acompaña con la crema de almendras natural para untar.'
+                    ]
+                },
+                {
+                    id: 'sn_2',
+                    slotKey: 'snack',
+                    name: 'Batido Verde de Kéfir, Plátano y Espinaca Fresca',
+                    baseKcal: 250,
+                    macrosRatio: { p: 0.24, c: 0.54, f: 0.22 },
+                    prepTime: '4 min',
+                    excludeTags: ['lactose_free'],
+                    defaultPhoto: '/api/foto/sn_2',
+                    description: 'Refrescante y digestivo, ideal antes o después de entrenar.',
+                    ingredients: [
+                        { name: 'Kéfir natural o yogur líquido', baseGrams: 180, unit: 'ml' },
+                        { name: 'Plátano maduro', baseGrams: 85, unit: 'g' },
+                        { name: 'Puñado de espinacas', baseGrams: 35, unit: 'g' }
+                    ],
+                    steps: [
+                        'Tritura todos los ingredientes en batidora durante 30 segundos hasta lograr textura homogénea.',
+                        'Sirve bien frío.'
+                    ]
+                }
+            ],
+            dinner: [
+                {
+                    id: 'dn_1',
+                    slotKey: 'dinner',
+                    name: 'Merluza al Horno con Espárragos Verdes y Calabacín',
+                    baseKcal: 520,
+                    macrosRatio: { p: 0.38, c: 0.40, f: 0.22 },
+                    prepTime: '20 min',
+                    excludeTags: ['vegetarian'],
+                    defaultPhoto: '/api/foto/dn_1',
+                    description: 'Cena ligera de fácil digestión, alta en proteína magra y micronutrientes nocturnos.',
+                    ingredients: [
+                        { name: 'Filete de merluza o lubina', baseGrams: 180, unit: 'g' },
+                        { name: 'Espárragos verdes trigueros', baseGrams: 140, unit: 'g' },
+                        { name: 'Calabacín en rodajas', baseGrams: 140, unit: 'g' },
+                        { name: 'Aceite de oliva virgen extra', baseGrams: 10, unit: 'g' }
+                    ],
+                    steps: [
+                        'Hornea el pescado con limón, eneldo fresco y aceite de oliva durante 12–15 minutos.',
+                        'Sirve junto a los espárragos y rodajas de calabacín salteados.'
+                    ]
+                },
+                {
+                    id: 'dn_2',
+                    slotKey: 'dinner',
+                    name: 'Revuelto de Huevos Camperos con Champiñones y Calabacín',
+                    baseKcal: 495,
+                    macrosRatio: { p: 0.35, c: 0.25, f: 0.40 },
+                    prepTime: '12 min',
+                    excludeTags: ['vegetarian'],
+                    defaultPhoto: '/api/foto/dn_2',
+                    description: 'Cena baja en carbohidratos refinados y rica en proteína saciante para descanso reparador.',
+                    ingredients: [
+                        { name: 'Huevos camperos', baseGrams: 120, unit: 'g (2 ud)' },
+                        { name: 'Tofu firme en dados', baseGrams: 90, unit: 'g' },
+                        { name: 'Champiñones y calabacín', baseGrams: 150, unit: 'g' },
+                        { name: 'Aceite de oliva virgen extra', baseGrams: 10, unit: 'g' }
+                    ],
+                    steps: [
+                        'Saltea las verduras troceadas y el tofu en sartén antiadherente durante 6 minutos.',
+                        'Añade los huevos batidos y remueve suavemente hasta que cuajen sin resecar.'
+                    ]
+                },
+                {
+                    id: 'dn_3',
+                    slotKey: 'dinner',
+                    name: 'Crema Sedosa de Calabaza y Zanahoria con Tofu Dorado',
+                    baseKcal: 505,
+                    macrosRatio: { p: 0.29, c: 0.45, f: 0.26 },
+                    prepTime: '18 min',
+                    excludeTags: [],
+                    defaultPhoto: '/api/foto/dn_3',
+                    description: 'Reconfortante, rica en betacarotenos y con proteína vegetal de fácil asimilación.',
+                    ingredients: [
+                        { name: 'Calabaza y zanahoria', baseGrams: 220, unit: 'g' },
+                        { name: 'Tofu firme a la plancha', baseGrams: 130, unit: 'g' },
+                        { name: 'Pipas de calabaza', baseGrams: 15, unit: 'g' },
+                        { name: 'Aceite de oliva virgen extra', baseGrams: 10, unit: 'g' }
+                    ],
+                    steps: [
+                        'Cuece la calabaza y zanahoria con caldo suave y tritura hasta obtener una crema sedosa.',
+                        'Dora los cubos de tofu en sartén y sírvelos sobre la crema con pipas de calabaza.'
+                    ]
+                }
+            ]
+        };
+
+        // =========================================================================
+        // 2. APPLICATION STATE & PHOTOREALISTIC AI IMAGE ENGINE
+        // =========================================================================
+        let currentPlanData = {
+            targetCalories: 2050,
+            proteinGrams: 154,
+            carbsGrams: 205,
+            fatsGrams: 68,
+            weight: 68,
+            height: 168,
+            bmi: '24.1',
+            planTitle: 'Plan Equilibrado & Vitalidad',
+            selectedDayIndex: 0,
+            weeklyMeals: [],
+            selectedMeals: [],
+            shoppingScope: 'day',
+            selectedProTier: 'Trimestral - 24,99€',
+            selectedProKey: 'challenge',
+            visualStyle: 'editorial'
+        };
+
+        // Optional Stripe Payment Links hook (replace empty strings with real Stripe buy.stripe.com URLs when ready)
+        const STRIPE_LINKS = {
+            monthly: "",
+            challenge: ""
+        };
+
+        let variationOffset = 0;
+
+        // Si el plato aún no tiene foto se muestra un aviso, nunca la imagen de otro
+        function fotoPendiente(img) {
+            img.onerror = null;
+            const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210"><rect width="400" height="210" fill="#e6f0e8"/><text x="200" y="110" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#255a3a">Foto pendiente de generar</text></svg>';
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        async function generarFoto(event, idx) {
+            event.stopPropagation();
+            const meal = currentPlanData.selectedMeals[idx];
+            const clave = sessionStorage.getItem('clave') || prompt('Clave de administrador');
+            if (!meal || !clave) return;
+            const boton = event.currentTarget;
+            boton.disabled = true;
+            boton.textContent = 'Generando…';
+            try {
+                const r = await fetch(`/api/foto/${meal.id}`, { method: 'POST', headers: { 'x-clave': clave } });
+                if (r.status === 401) { sessionStorage.removeItem('clave'); throw new Error('Clave incorrecta.'); }
+                if (!r.ok) throw new Error((await r.text()) || 'No se pudo generar la foto.');
+                sessionStorage.setItem('clave', clave);
+                const nueva = `/api/foto/${meal.id}?v=${Date.now()}`;
+                currentPlanData.weeklyMeals.flat().filter(m => m.id === meal.id).forEach(m => m.defaultPhoto = nueva);
+                renderSelectedDayMeals();
+            } catch (err) {
+                alert(err.message);
+                boton.disabled = false;
+                boton.textContent = 'Generar con IA';
+            }
+        }
+
+        // =========================================================================
+        // 3. BIOMETRIC & MACRONUTRIENT ENGINE (MIFFLIN-ST JEOR)
+        // =========================================================================
+        function calculateNutritionPlan(e) {
+            if (e) e.preventDefault();
+
+            const weight = parseFloat(document.getElementById('weightInput').value) || 68;
+            const height = parseFloat(document.getElementById('heightInput').value) || 168;
+            const age = parseInt(document.getElementById('ageInput').value, 10) || 31;
+            const sex = document.getElementById('sexSelect').value;
+            const activity = parseFloat(document.getElementById('activitySelect').value) || 1.375;
+            const goal = document.getElementById('goalSelect').value;
+
+            const activePrefs = Array.from(document.querySelectorAll('.pref-checkbox:checked')).map(cb => cb.value);
+
+            // 1. BMI Calculation
+            const heightM = height / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+            document.getElementById('bmiValue').textContent = `${bmi} kg/m²`;
+            const printMeta = document.getElementById('printBiometricMeta');
+            if (printMeta) {
+                printMeta.textContent = `${weight} kg • ${height} cm • IMC ${bmi}`;
+            }
+
+            const bmiBadge = document.getElementById('bmiCategory');
+            const bmiNum = parseFloat(bmi);
+            if (bmiNum < 18.5) {
+                bmiBadge.textContent = 'Bajo peso';
+                bmiBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-600 text-white';
+            } else if (bmiNum < 25) {
+                bmiBadge.textContent = 'Normopeso';
+                bmiBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-600 text-white';
+            } else if (bmiNum < 30) {
+                bmiBadge.textContent = 'Sobrepeso';
+                bmiBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500 text-white';
+            } else {
+                bmiBadge.textContent = 'Obesidad';
+                bmiBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-600 text-white';
+            }
+
+            // 2. Mifflin-St Jeor BMR
+            let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+            bmr += (sex === 'male') ? 5 : -161;
+
+            // TDEE
+            const tdee = bmr * activity;
+
+            // 3. Goal Adjustment & Macro Split
+            let targetCalories = Math.round(tdee);
+            let macroSplit = { p: 0.30, c: 0.40, f: 0.30 };
+            let planTitle = 'Plan Equilibrado & Vitalidad';
+
+            if (goal === 'fat_loss') {
+                targetCalories = Math.max(1250, Math.round(tdee * 0.82));
+                macroSplit = { p: 0.38, c: 0.32, f: 0.30 };
+                planTitle = 'Déficit Saludable & Definición';
+            } else if (goal === 'muscle_gain') {
+                targetCalories = Math.round(tdee * 1.12);
+                macroSplit = { p: 0.30, c: 0.46, f: 0.24 };
+                planTitle = 'Superávit Limpio & Masa Muscular';
+            } else if (goal === 'metabolic_health') {
+                targetCalories = Math.round(tdee * 0.95);
+                macroSplit = { p: 0.35, c: 0.30, f: 0.35 };
+                planTitle = 'Control Glucémico & Salud Metabólica';
+            }
+
+            const proteinGrams = Math.round((targetCalories * macroSplit.p) / 4);
+            const carbsGrams = Math.round((targetCalories * macroSplit.c) / 4);
+            const fatsGrams = Math.round((targetCalories * macroSplit.f) / 9);
+
+            // Update Dashboard UI
+            document.getElementById('goalBadge').textContent = planTitle;
+            document.getElementById('caloriesTarget').textContent = targetCalories;
+            document.getElementById('proteinGrams').textContent = proteinGrams;
+            document.getElementById('carbsGrams').textContent = carbsGrams;
+            document.getElementById('fatsGrams').textContent = fatsGrams;
+
+            document.getElementById('proteinPct').textContent = `${Math.round(macroSplit.p * 100)}% de calorías`;
+            document.getElementById('carbsPct').textContent = `${Math.round(macroSplit.c * 100)}% de calorías`;
+            document.getElementById('fatsPct').textContent = `${Math.round(macroSplit.f * 100)}% de calorías`;
+
+            currentPlanData = {
+                ...currentPlanData,
+                targetCalories,
+                proteinGrams,
+                carbsGrams,
+                fatsGrams,
+                weight,
+                height,
+                bmi,
+                planTitle
+            };
+
+            buildWeeklyPlan(targetCalories, activePrefs);
+            renderDayTabs();
+            renderSelectedDayMeals();
+        }
+
+        // =========================================================================
+        // 4. 7-DAY WEEKLY PLANNER & PROPORTIONAL PORTION SCALING
+        // =========================================================================
+        function filterMealsByPrefs(list, prefs) {
+            const filtered = list.filter(meal => {
+                if (prefs.includes('vegetarian') && meal.excludeTags.includes('vegetarian')) return false;
+                if (prefs.includes('gluten_free') && meal.excludeTags.includes('gluten_free')) return false;
+                if (prefs.includes('lactose_free') && meal.excludeTags.includes('lactose_free')) return false;
+                return true;
+            });
+            return filtered.length > 0 ? filtered : list;
+        }
+
+        function buildWeeklyPlan(totalDailyKcal, prefs) {
+            const distribution = [
+                { key: 'breakfast', label: 'Desayuno Energético', share: 0.25, icon: 'fa-sun' },
+                { key: 'lunch', label: 'Almuerzo Principal', share: 0.38, icon: 'fa-utensils' },
+                { key: 'snack', label: 'Snack Inteligente', share: 0.12, icon: 'fa-apple-whole' },
+                { key: 'dinner', label: 'Cena Reparadora', share: 0.25, icon: 'fa-moon' }
+            ];
+
+            currentPlanData.weeklyMeals = DAYS_OF_WEEK.map((dayObj, dayIdx) => {
+                return distribution.map((slot, slotIdx) => {
+                    const candidates = filterMealsByPrefs(MEAL_DATABASE[slot.key], prefs);
+                    const chosen = candidates[(variationOffset + dayIdx + slotIdx) % candidates.length];
+
+                    const slotTargetKcal = Math.round(totalDailyKcal * slot.share);
+                    const scaleFactor = slotTargetKcal / chosen.baseKcal;
+
+                    return {
+                        ...chosen,
+                        dayName: dayObj.full,
+                        slotLabel: slot.label,
+                        slotIcon: slot.icon,
+                        scaledKcal: slotTargetKcal,
+                        scaledProtein: Math.round((slotTargetKcal * chosen.macrosRatio.p) / 4),
+                        scaledCarbs: Math.round((slotTargetKcal * chosen.macrosRatio.c) / 4),
+                        scaledFats: Math.round((slotTargetKcal * chosen.macrosRatio.f) / 9),
+                        activeImageUrl: chosen.defaultPhoto,
+                        scaledIngredients: chosen.ingredients.map(ing => ({
+                            name: ing.name,
+                            grams: Math.max(5, Math.round(ing.baseGrams * scaleFactor)),
+                            unit: ing.unit
+                        }))
+                    };
+                });
+            });
+        }
+
+        function renderDayTabs() {
+            const container = document.getElementById('dayTabsContainer');
+            if (!container) return;
+            container.innerHTML = DAYS_OF_WEEK.map((d, idx) => {
+                const isActive = idx === currentPlanData.selectedDayIndex;
+                return `
+                    <button type="button" onclick="selectDay(${idx})"
+                        class="py-2 px-1 rounded-xl text-center transition border ${
+                            isActive
+                                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm font-extrabold'
+                                : 'bg-sage-50/70 hover:bg-emerald-50 text-slate-700 border-slate-200/70 font-semibold'
+                        }">
+                        <span class="block text-xs sm:text-sm">${d.short}</span>
+                        <span class="hidden sm:block text-[10px] ${isActive ? 'text-emerald-100' : 'text-slate-400'}">Día ${idx + 1}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectDay(dayIndex) {
+            currentPlanData.selectedDayIndex = dayIndex;
+            renderDayTabs();
+            renderSelectedDayMeals();
+        }
+
+        function renderSelectedDayMeals() {
+            const dayIdx = currentPlanData.selectedDayIndex;
+            const dayObj = DAYS_OF_WEEK[dayIdx];
+            const dayMeals = currentPlanData.weeklyMeals[dayIdx] || [];
+            currentPlanData.selectedMeals = dayMeals;
+
+            document.getElementById('selectedDayBadge').textContent = `Día activo: ${dayObj.full}`;
+            document.getElementById('currentDayHeading').textContent = dayObj.full;
+            const printDayEl = document.getElementById('printDayLabel');
+            if (printDayEl) printDayEl.textContent = dayObj.full;
+
+            const container = document.getElementById('mealsContainer');
+            container.innerHTML = '';
+
+            dayMeals.forEach((scaledMeal, idx) => {
+                                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl border border-sage-200/80 overflow-hidden shadow-sm meal-card-hover flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <!-- Photorealistic AI Dish Projection Viewport (Always shows real food photo, never cartoons) -->
+                        <div onclick="openRecipeModal(${idx})" class="group relative h-52 bg-stone-100 flex items-center justify-center overflow-hidden border-b border-slate-100 cursor-pointer">
+                            <img id="meal-img-${idx}" src="${scaledMeal.defaultPhoto}" alt="${scaledMeal.name}" onerror="fotoPendiente(this)" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-105">
+
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/15 pointer-events-none"></div>
+                            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-xl bg-white/95 backdrop-blur text-slate-800 text-[11px] font-bold shadow-sm flex items-center gap-1.5">
+                                <i class="fa-solid ${scaledMeal.slotIcon} text-emerald-600"></i>
+                                ${scaledMeal.slotLabel}
+                            </span>
+                            <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-xl bg-slate-900/85 text-white text-[11px] font-bold shadow-sm">
+                                ${scaledMeal.scaledKcal} kcal
+                            </span>
+
+                            <button type="button" onclick="generarFoto(event, ${idx})" class="no-print absolute bottom-2.5 left-3 z-10 px-2.5 py-1 rounded-lg bg-white/95 hover:bg-emerald-600 text-slate-800 hover:text-white text-[10px] font-bold shadow-sm">Generar con IA</button>
+                        </div>
+
+                        <!-- Meal Info & Exact Grams -->
+                        <div class="p-4 sm:p-5">
+                            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1">
+                                <span><i class="fa-regular fa-clock mr-1"></i>${scaledMeal.prepTime}</span>
+                                <span class="text-emerald-700 font-bold">P: ${scaledMeal.scaledProtein}g • C: ${scaledMeal.scaledCarbs}g • G: ${scaledMeal.scaledFats}g</span>
+                            </div>
+                            <h4 class="text-base font-extrabold text-slate-900 leading-snug mb-3">${scaledMeal.name}</h4>
+
+                            <div class="space-y-1.5 bg-sage-50/80 p-3 rounded-2xl border border-sage-100">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-sage-600 block mb-1">Porciones calibradas para ti:</span>
+                                ${scaledMeal.scaledIngredients.map(ing => `
+                                    <div class="flex items-center justify-between text-xs text-slate-700">
+                                        <span class="truncate pr-2">${ing.name}</span>
+                                        <span class="font-bold text-slate-900 shrink-0 bg-white px-2 py-0.5 rounded-md border border-slate-200/70">${ing.grams} ${ing.unit.split(' ')[0]}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer Action -->
+                    <div class="px-5 pb-4 pt-1 no-print">
+                        <button type="button" onclick="openRecipeModal(${idx})" class="w-full py-2.5 px-4 rounded-xl bg-sage-100 hover:bg-emerald-600 text-sage-800 hover:text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-expand"></i>
+                            <span>Ampliar Foto HD y Ver Receta</span>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function regenerateMenu() {
+            variationOffset += 1;
+            const activePrefs = Array.from(document.querySelectorAll('.pref-checkbox:checked')).map(cb => cb.value);
+            buildWeeklyPlan(currentPlanData.targetCalories, activePrefs);
+            renderSelectedDayMeals();
+        }
+
+        // =========================================================================
+        // 5. MODALS: RECIPE + HD PHOTO, SMART SHOPPING LIST, PDF EXPORT & PRO/PITCH
+        // =========================================================================
+        function openRecipeModal(idx) {
+            const meal = currentPlanData.selectedMeals[idx];
+            if (!meal) return;
+
+            const modalImg = document.getElementById('modalDishImage');
+            
+            modalImg.onerror = () => fotoPendiente(modalImg);
+            modalImg.src = meal.defaultPhoto;
+            modalImg.alt = meal.name;
+
+            document.getElementById('modalMealTag').textContent = meal.slotLabel;
+            document.getElementById('modalMealKcal').textContent = `${meal.scaledKcal} kcal • ${meal.prepTime}`;
+            document.getElementById('modalMealTitle').textContent = meal.name;
+            document.getElementById('modalMealDesc').textContent = meal.description;
+
+            const stepsEl = document.getElementById('modalMealSteps');
+            stepsEl.innerHTML = meal.steps.map(step => `<li>${step}</li>`).join('');
+
+            const modal = document.getElementById('recipeModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeRecipeModal() {
+            const modal = document.getElementById('recipeModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openShoppingModal() {
+            const dayName = DAYS_OF_WEEK[currentPlanData.selectedDayIndex].full;
+            document.getElementById('shopTabDayName').textContent = dayName;
+            setShoppingScope(currentPlanData.shoppingScope || 'day');
+
+            const modal = document.getElementById('shoppingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function setShoppingScope(scope) {
+            currentPlanData.shoppingScope = scope;
+            const dayBtn = document.getElementById('shopTabDay');
+            const weekBtn = document.getElementById('shopTabWeek');
+            const subtitle = document.getElementById('shoppingScopeSubtitle');
+            const dayName = DAYS_OF_WEEK[currentPlanData.selectedDayIndex].full;
+
+            if (scope === 'day') {
+                dayBtn.className = 'py-1.5 rounded-lg bg-white text-emerald-700 shadow-sm transition';
+                weekBtn.className = 'py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+                subtitle.textContent = `Cantidades consolidadas para ${dayName}`;
+            } else {
+                weekBtn.className = 'py-1.5 rounded-lg bg-white text-emerald-700 shadow-sm transition';
+                dayBtn.className = 'py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+                subtitle.textContent = 'Lista completa acumulada (Lunes a Domingo)';
+            }
+
+            const aggregated = new Map();
+            const mealsSource = scope === 'day'
+                ? currentPlanData.selectedMeals
+                : currentPlanData.weeklyMeals.flat();
+
+            mealsSource.forEach(meal => {
+                meal.scaledIngredients.forEach(ing => {
+                    const unitClean = ing.unit.split(' ')[0];
+                    const key = `${ing.name}__${unitClean}`;
+                    const prev = aggregated.get(key) || { name: ing.name, grams: 0, unit: unitClean };
+                    prev.grams += ing.grams;
+                    aggregated.set(key, prev);
+                });
+            });
+
+            const listContainer = document.getElementById('shoppingListItems');
+            listContainer.innerHTML = Array.from(aggregated.values()).map(item => `
+                <label class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 hover:bg-sage-50 cursor-pointer border border-slate-100 transition">
+                    <input type="checkbox" class="custom-checkbox w-4 h-4 accent-emerald-600 rounded">
+                    <span class="text-xs sm:text-sm font-medium text-slate-800 transition">${item.name} — <strong>${item.grams}${item.unit}</strong></span>
+                </label>
+            `).join('');
+        }
+
+        function closeShoppingModal() {
+            const modal = document.getElementById('shoppingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyShoppingList() {
+            const items = Array.from(document.querySelectorAll('#shoppingListItems span')).map(el => `• ${el.textContent}`);
+            const scopeTitle = currentPlanData.shoppingScope === 'week'
+                ? 'Semana Completa (7 días)'
+                : DAYS_OF_WEEK[currentPlanData.selectedDayIndex].full;
+            const textToCopy = `🥗 Lista de la Compra (${scopeTitle}) - Comer Sano= Vida Sana (${currentPlanData.targetCalories} kcal/día):\n\n${items.join('\n')}`;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const btn = document.getElementById('copyBtn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i><span>¡Lista Copiada!</span>`;
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+            }, 2000);
+        }
+
+        function openPdfExportModal() {
+            const preview = document.getElementById('pdfPreviewContent');
+
+            const weeklySummaryHtml = DAYS_OF_WEEK.map((d, idx) => {
+                const meals = currentPlanData.weeklyMeals[idx] || [];
+                return `
+                    <div class="p-3 rounded-xl bg-white border border-slate-200/80">
+                        <div class="font-extrabold text-emerald-700 text-xs uppercase mb-1.5 flex items-center justify-between">
+                            <span>${d.full}</span>
+                            <span class="text-slate-400 font-semibold">${currentPlanData.targetCalories} kcal</span>
+                        </div>
+                        <ul class="space-y-1 text-xs text-slate-700">
+                            ${meals.map(m => `<li><strong>${m.slotLabel.split(' ')[0]}:</strong> ${m.name} <span class="text-slate-400">(${m.scaledKcal} kcal)</span></li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }).join('');
+
+            preview.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase text-emerald-600">Informe Nutricional Oficial</span>
+                        <h4 class="text-base font-extrabold text-slate-900">Comer Sano= Vida Sana — ${currentPlanData.planTitle}</h4>
+                    </div>
+                    <div class="text-xs font-bold text-slate-700 bg-white px-3 py-1.5 rounded-xl border border-slate-200">
+                        ${currentPlanData.weight} kg • ${currentPlanData.height} cm • IMC ${currentPlanData.bmi}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 text-center">
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200/70">
+                        <span class="text-[10px] text-slate-400 uppercase block">Calorías</span>
+                        <strong class="text-sm text-slate-900">${currentPlanData.targetCalories} kcal</strong>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200/70">
+                        <span class="text-[10px] text-slate-400 uppercase block">Proteínas</span>
+                        <strong class="text-sm text-emerald-700">${currentPlanData.proteinGrams}g</strong>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200/70">
+                        <span class="text-[10px] text-slate-400 uppercase block">Carbohidratos</span>
+                        <strong class="text-sm text-amber-600">${currentPlanData.carbsGrams}g</strong>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200/70">
+                        <span class="text-[10px] text-slate-400 uppercase block">Grasas</span>
+                        <strong class="text-sm text-sky-600">${currentPlanData.fatsGrams}g</strong>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">Calendario Semanal Completo (Lunes a Domingo)</h5>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${weeklySummaryHtml}
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('pdfExportModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePdfExportModal() {
+            const modal = document.getElementById('pdfExportModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function triggerBrowserPrint() {
+            closePdfExportModal();
+            setTimeout(() => {
+                window.print();
+            }, 250);
+        }
+
+        function openProModal() {
+            const modal = document.getElementById('proModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('checkoutFeedback').classList.add('hidden');
+        }
+
+        function closeProModal() {
+            const modal = document.getElementById('proModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectProTier(label, key) {
+            currentPlanData.selectedProTier = label;
+            currentPlanData.selectedProKey = key;
+            const monthlyEl = document.getElementById('tier-monthly');
+            const quarterlyEl = document.getElementById('tier-quarterly');
+
+            if (key === 'monthly') {
+                monthlyEl.className = 'p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50/40 cursor-pointer transition';
+                quarterlyEl.className = 'p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 cursor-pointer relative transition';
+            } else {
+                quarterlyEl.className = 'p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50/40 cursor-pointer relative transition';
+                monthlyEl.className = 'p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 cursor-pointer transition';
+            }
+        }
+
+        function simulateCheckout() {
+            const stripeUrl = STRIPE_LINKS[currentPlanData.selectedProKey];
+            if (stripeUrl && stripeUrl.startsWith('http')) {
+                window.location.href = stripeUrl;
+                return;
+            }
+
+            const feedback = document.getElementById('checkoutFeedback');
+            feedback.classList.remove('hidden');
+            feedback.textContent = `Flujo SaaS listo (${currentPlanData.selectedProTier}). Conecta tu URL de Stripe Payment Link en STRIPE_LINKS para cobrar en producción.`;
+        }
+
+        function openPitchModal() {
+            const modal = document.getElementById('pitchModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePitchModal() {
+            const modal = document.getElementById('pitchModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        // Instalación en móvil u ordenador
+        let avisoInstalacion = null;
+        const btnInstalar = document.getElementById('installBtn');
+        if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) btnInstalar.style.display = 'none';
+        window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); avisoInstalacion = e; });
+        window.addEventListener('appinstalled', () => { btnInstalar.style.display = 'none'; });
+
+        async function instalarApp() {
+            if (avisoInstalacion) {
+                avisoInstalacion.prompt();
+                await avisoInstalacion.userChoice;
+                avisoInstalacion = null;
+                return;
+            }
+            const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            alert(esIOS
+                ? 'En iPhone o iPad: abre esta página en Safari, pulsa Compartir y elige "Añadir a pantalla de inicio".'
+                : 'Abre el menú del navegador y elige "Instalar app" o "Añadir a pantalla de inicio". En el ordenador usa Chrome o Edge.');
+        }
+
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+
+        // Event Listeners & Initial Load
+        document.getElementById('biometricForm').addEventListener('submit', calculateNutritionPlan);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            calculateNutritionPlan();
+        });
+    </script>
+
+</div></div></div></body></html>
